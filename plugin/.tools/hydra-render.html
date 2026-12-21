@@ -24,7 +24,7 @@
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Inter","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono","SF Mono",Menlo,monospace;
-  --measure:66ch; --rail-l:220px; --masthead-h:92px; --gap:48px;
+  --measure:76ch; --rail-l:220px; --masthead-h:92px; --gap:48px;
 }
 *{ box-sizing:border-box; }
 html,body{ margin:0; background:var(--paper); color:var(--ink); }
@@ -67,8 +67,13 @@ body{ font-family:var(--sans); font-size:17px; line-height:1.62;
 /* contenu — SEULE colonne qui défile ; padding-top > hauteur du masthead */
 .main{ margin-left:var(--rail-l); margin-right:var(--gap);
   padding:calc(var(--masthead-h) + 28px) var(--gap) 120px var(--gap); }
-.article{ counter-reset:h2; max-width:var(--measure); }
+/* l'article prend toute la largeur de la fenêtre : tableaux, images, code et titres de
+   section s'étendent avec elle ; seul le texte courant garde une longueur de ligne
+   lisible (--measure), aligné à gauche */
+.article{ counter-reset:h2; }
 .article > :first-child{ margin-top:0; }
+.article > p, .article > ul, .article > ol, .article > blockquote,
+.article > h3, .article > h4{ max-width:var(--measure); }
 
 /* ── typographie de l'article (Swiss) ── */
 .article h1{ font-family:var(--serif); font-optical-sizing:auto; font-weight:600;
