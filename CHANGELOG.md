@@ -1,5 +1,15 @@
 # Ce qui change d'une version à l'autre
 
+## 2.2.1 — 21 décembre 2026
+
+### Corrigé
+
+- **Les livrables prennent toute la largeur de la fenêtre.** Ils restaient dans une colonne
+  étroite à gauche, ce qui rendait les tableaux difficiles à lire. Tableaux, images, blocs de
+  code et titres de section s'étendent maintenant avec la fenêtre ; le texte courant garde
+  une longueur de ligne confortable. Les livrables déjà rendus prennent la nouvelle mise en
+  page au prochain rendu (`node .tools/md-to-html.js <sujet>/.src/<livrable>.md`).
+
 ## 2.2 — 27 novembre 2026
 
 ### Nouveau
