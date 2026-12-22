@@ -229,7 +229,8 @@ constats et pistes explicités à leur place.*
 - [Question] → hypothèse prise : …
 
 ## Résumé exécutif
-[5 lignes max : le problème, les 2-3 constats majeurs, la direction proposée]
+[court, une idée par paragraphe, une ligne vide entre deux : le problème, les 2-3 constats majeurs, la direction proposée]
+
 **Signal porteur :** S* (cran) — le(s) signal(aux) qui porte(nt) la thèse.
 
 ## Constats priorisés

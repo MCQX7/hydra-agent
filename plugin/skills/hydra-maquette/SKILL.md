@@ -509,7 +509,9 @@ une violation y devient un écart daté, et rien ne se déclare quand ils le son
   raccourcissant le geste. Une **porte** (un contrôle qui ouvre du neuf et qu'aucun geste
   n'emprunte) reçoit son geste si la piste l'a composée ; reproduite de l'existant, elle peut
   rester. Une **suite** (un contrôle apparu en route) qui ne mène à rien se branche ou se
-  retire. Les écrans finaux capturés se regardent avec les autres. Gestes non joués : comme une
+  retire. L'outil pose aussi une capture de chaque piste dans le rapport et le brief : elle doit
+  montrer ce que la piste change ; à côté, le proto déclare quoi cadrer (« montrer »). Les écrans
+  finaux capturés se regardent avec les autres. Gestes non joués : comme une
   capture impossible, le contrôle change de main (Portée des captures, plus bas).
 - **QA en passes bornées** : composer complet, inspecter une fois TOUS les écrans de
   toutes les pistes, dans les rendus de la fiche, corriger en un lot, **re-capturer et re-regarder les seuls écrans du lot**,

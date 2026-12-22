@@ -223,7 +223,9 @@ Un récapitulatif court et actionnable :
   pistes qu'elle croise, si elle est transversale) — jamais sous un titre de même rang.
 - **Risques majeurs** par piste, chacun énoncé de façon à pouvoir être démenti
   (« si X, alors la personne Y »).
-- **Direction recommandée** + ce qu'on abandonne, ouverte par **« Fondé sur : C\* »**
+- **Direction recommandée** + ce qu'on abandonne, ouverte par **« Fondé sur : C\* »**,
+  puis par la recommandation en gras, sa piste entre parenthèses — toutes dans la même
+  parenthèse si elle en réunit plusieurs : la page du rapport étiquette ces pistes-là
   — les constats qui la fondent, nommés. Tout constat que la direction ne reprend
   pas se marque « écarté : raison » dans sa ligne : un constat qu'on cesse
   simplement de mentionner est un diagnostic abandonné en silence.
@@ -235,7 +237,9 @@ de l'audit — sections Pistes, Risques, Direction recommandée — en éditant 
 dans `.src/` (jamais le chemin racine, déplacé par le hook). Les deux premières
 s'insèrent entre « Hypothèses de design » et « Direction recommandée », selon ce
 gabarit et lui seul — une piste en titre `### P…`, c'est là que la galerie et le
-contrôle de correspondance la lisent :
+contrôle de correspondance la lisent. Une piste qui se décline (par public, par plateforme)
+écrit chaque déclinaison sous son étiquette, comme les autres (`*Version … :*`), après ce que
+la piste fait : la page en fait une ligne à part, au lieu d'un paragraphe à démêler :
 
 ```markdown
 ## Pistes explorées

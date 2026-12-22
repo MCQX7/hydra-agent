@@ -17,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 // Les mots des livrables, en français et en anglais : une source pour tous les outils.
 const LX = require(path.join(__dirname, 'lexique.js'));
+const MP = require(path.join(__dirname, 'mise-en-page.js'));
 
 // marked vendoré (MIT) — v15 expose .parse directement ; fallback défensif.
 const _marked = require(path.join(__dirname, 'vendor', 'marked.min.js'));
@@ -653,15 +654,18 @@ function convert(mdPath){
   // Ce qui se lit ET ce qui se copie : le même texte, sections de contrôle retirées — le
   // bouton « copier » ne réinjecte pas ce que le rendu masque.
   const visible = masquerControles(md);
-  let body = renderMd(visible);
+  // Les mots de la page (bandeau, sommaire, bouton) suivent la langue du livrable.
+  const lg = LX.langue(md), P = LX.PAGE[lg];
+  // L'ordre de lecture d'abord : sommaire, ancres et renvois se posent sur la page finale.
+  const page = MP.mettreEnPage(renderMd(visible), abs, lg);
+  let body = page.html;
   const t = buildTOC(body);
   body = embedImages(t.html, rootDir);                   // images relatives à la RACINE du sujet
   // Références O/S/B/R cliquables (intra-doc). Encapsulé : si ça casse, body inchangé.
   let refOrphans = [];
   try { const lk = linkifyRefs(body); body = lk.html; refOrphans = lk.orphans; }
   catch(e){ log('linkify ignoré (non bloquant) : ' + e.message); }
-  // Les mots de la page (bandeau, sommaire, bouton) suivent la langue du livrable.
-  const lg = LX.langue(md), P = LX.PAGE[lg];
+  body = MP.poserCaptures(body, rootDir, lg);            // après embedImages : liées, jamais embarquées
   const type = detectType(body, abs, lg);
 
   // replacer en FONCTION → aucune substitution accidentelle de $&, $1…
@@ -692,6 +696,7 @@ function convert(mdPath){
   //      entièrement encapsulé : toute erreur est avalée, le HTML est déjà écrit
   //      quoi qu'il arrive. Le lint ne casse JAMAIS la conversion.
   let gaps = [];
+  if(page.dit) log(page.dit);
   const projectRoot = abs.includes('/topics/') ? abs.slice(0, abs.indexOf('/topics/')) : process.cwd();
   // Structure : rapport d'audit seulement (déclencheurs internes).
   // Acronymes : TOUT livrable .md — un acronyme inventé est un problème partout.
@@ -812,7 +817,17 @@ function sweep(root, subs){
   }
   return res;
 }
-module.exports = { staleDocs, liveSubjects, sweep, sujetsBalayes, touch, SECTIONS_CONTROLE, lintAcronyms };
+// Rend à nouveau le rapport et le brief d'un sujet : les captures des pistes viennent d'être
+// faites (proto-gestes.js), et les livrables, écrits avant les protos, ne les portent pas encore.
+function rendreAvecCaptures(sujet){
+  const faits = [];
+  for(const cle of ['rapport', 'brief']) for(const n of LX.nomsLivrable(cle)){
+    const f = path.join(sujet, '.src', n);
+    if(fs.existsSync(f)){ const r = convert(f); touch(r.outPath); faits.push(path.basename(r.outPath)); }
+  }
+  return faits;
+}
+module.exports = { rendreAvecCaptures, staleDocs, liveSubjects, sweep, sujetsBalayes, touch, SECTIONS_CONTROLE, lintAcronyms };
 
 const arg = require.main === module ? process.argv[2] : null;
 const garde = require(path.join(__dirname, 'hydra-dossier.js'));   // plugin : hors d'un dossier de mission, rien

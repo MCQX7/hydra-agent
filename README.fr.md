@@ -42,8 +42,8 @@ regarde ce qui se fait ailleurs.
 | Livrable | Ce qu'il contient |
 |---|---|
 | `01-fiche` | Le cadrage : le problème, l'indicateur qui tranchera et son seuil, les personnes touchées, le périmètre, les rendus (mobile, desktop), la façon de composer les protos (reproduire ou explorer), l'ampleur visée, ce qui est déjà décidé et ce qui a déjà été essayé. |
-| `02-rapport` | Les constats sur l'existant, les hypothèses, les références, les pistes avec leur critique, puis la recommandation. Chaque affirmation renvoie à sa source. |
-| `03-brief` | Pour chaque piste : ce que l'écran doit montrer, avec quels composants, et un texte de composition que n'importe qui peut reprendre dans son propre outil. |
+| `02-rapport` | Les constats sur l'existant, les hypothèses, les références, les pistes avec leur critique, puis la recommandation. Il s'ouvre sur l'essentiel et, une fois les protos faits, chaque piste montre le sien. Chaque affirmation renvoie à sa source. |
+| `03-brief` | Pour chaque piste : ce que l'écran doit montrer, avec quels composants, et un texte de composition que n'importe qui peut reprendre dans son propre outil. Ta partie d'abord, celle de l'IA à la fin. |
 | `explorations/` | La galerie : un proto HTML par piste, qu'on peut manipuler, dans les rendus de ta plateforme. |
 | Recette | Pour le développeur : un tableau par zone de l'écran, en desktop et en mobile, avec la valeur attendue, la valeur mesurée sur le build, la sévérité et une capture annotée. |
 

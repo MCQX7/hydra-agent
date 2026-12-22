@@ -1,5 +1,19 @@
 # Ce qui change d'une version à l'autre
 
+## 2.4 — 22 décembre 2026
+
+### Nouveau
+
+- **Le rapport et le brief se lisent d'un coup d'œil.** Le rapport s'ouvre sur l'essentiel,
+  puis les pistes, une fiche chacune avec ses risques, la recommandation et les questions qui
+  t'attendent ; les constats et les annexes suivent. Le brief donne d'abord ce que tu as à
+  lire, et range à la fin les prompts et ce qui s'adresse à l'IA. Rien n'est retiré du texte.
+- **Les pistes s'illustrent toutes seules.** Quand les protos sont faits et leurs gestes
+  joués, une capture de chacun rejoint sa piste dans le rapport et le brief. Avant, ou sans
+  protos, la page se lit sans image ni cadre vide.
+- Un livrable déjà rendu prend cette mise en page au prochain rendu
+  (`node .tools/md-to-html.js <sujet>/.src/<livrable>.md`).
+
 ## 2.3 — 22 décembre 2026
 
 ### Nouveau

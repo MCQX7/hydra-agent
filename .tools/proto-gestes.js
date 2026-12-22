@@ -17,6 +17,9 @@
         "voir": [ "Dupont est inscrit" ] }]
      </script>
    ou, quand la piste ne propose aucun geste : { "sansGeste": "le motif" }.
+   - montrer (facultatif, sur un geste ou à côté de « sansGeste ») : l'élément qui porte ce que la
+     piste change, nommé comme dans « clic ». La capture de la piste dans le rapport et le brief se
+     cadre dessus ; sans lui, sur le premier contrôle du premier geste ;
    - clic / dans : le nom visible du contrôle (texte, aria-label, valeur, placeholder), ou un
      sélecteur CSS s'il commence par # . ou [ ; taper une valeur réaliste, celle qui remplit ;
    - aussi : { "choisir": "valeur", "dans": "liste" } dans une liste déroulante, et
@@ -36,7 +39,8 @@
 
    Sorties, dans explorations/.shots/ : <proto>-geste<n>-m.png / -d.png, l'écran final tel que
    la personne le voit ; <proto>.gestes.json, le constat, avec l'empreinte du proto joué — le
-   garde de fin de tour le lit, et un proto modifié depuis est à rejouer.
+   garde de fin de tour le lit, et un proto modifié depuis est à rejouer ; piste-<id>-m.png / -d.png,
+   la capture de chaque piste. Le rapport et le brief sont ensuite rendus à nouveau avec elles.
    Code 0 : tout aboutit ; 1 : quelque chose est à corriger ; 2 : appel mal formé. Navigateur
    absent : le constat le dit (nonJoue), code 0 — rien ne se bloque sur ce qu'on n'a pas pu voir. */
 const fs = require('fs');
@@ -46,6 +50,7 @@ const { pathToFileURL } = require('url');
 const { session, trouverNavigateur } = require(path.join(__dirname, 'hydra-mesure.js'));
 const { rendusDuSujet } = require(path.join(__dirname, 'rendus.js'));
 const { ecrireAtomique } = require(path.join(__dirname, 'hydra-bilan.js'));
+const { nomCapture } = require(path.join(__dirname, 'mise-en-page.js'));
 
 const VUES = { m: { w: 390, h: 844, nom: 'mobile' }, d: { w: 1280, h: 720, nom: 'desktop' } };
 const EN_PARALLELE = 6;             // protos joués en même temps, chacun dans son onglet
@@ -59,7 +64,7 @@ function lireGestes(html){
   const m = /<script\b[^>]*\bdata-hydra-gestes\b[^>]*>([\s\S]*?)<\/script>/i.exec(html);
   if(!m) return { gestes: [] };
   let g; try { g = JSON.parse(m[1]); } catch(e){ return { gestes: [], erreur: 'déclaration des gestes illisible (' + e.message + ')' }; }
-  if(g && typeof g.sansGeste === 'string' && g.sansGeste.trim()) return { gestes: [], sansGeste: g.sansGeste.trim() };
+  if(g && typeof g.sansGeste === 'string' && g.sansGeste.trim()) return { gestes: [], sansGeste: g.sansGeste.trim(), montrer: g.montrer };
   const valide = Array.isArray(g) && g.every(x => x && typeof x.geste === 'string' && Array.isArray(x.etapes) && x.etapes.length
     && x.etapes.every(e => e && ['clic', 'taper', 'touche', 'choisir', 'glisser'].some(k => typeof e[k] === 'string'))
     && [].concat(x.voir || []).length);
@@ -184,7 +189,7 @@ const DANS_LA_PAGE = `window.__hg = (function(){
     var c = String(e.getAttribute('class') || '').split(/\\s+/)[0], p = e.parentElement, voisins = [].filter.call(p.children, function(x){ return x.tagName === e.tagName; }).length;
     var k = voisins > 6 ? e.tagName + '.' + c + '@' + [].indexOf.call(document.querySelectorAll('*'), p) : e; if(vus.has(k)) return false; vus.add(k); return true; }); }
   return { visible: visible, trouver: trouver, nom: nom, inactif: inactif, auPoint: auPoint, armer: armer, calme: calme, bilan: bilan,
-    vu: vu, memoriser: memoriser, apparus: apparus, familles: familles, controles: controles, lignes: lignes, tape: function(e){ tapes.add(e); }, L: [] };
+    vu: vu, chercher: chercher, memoriser: memoriser, apparus: apparus, familles: familles, controles: controles, lignes: lignes, tape: function(e){ tapes.add(e); }, L: [] };
 })();0`;
 
 // —— Un onglet par proto ————————————————————————————————————————————————————————
@@ -379,6 +384,52 @@ async function jouerProto(envoyer, evenements, sujet, proto, rendus){
   return res;
 }
 
+// —— La capture de chaque piste, pour le rapport et le brief ————————————————————————
+// L'écran AVANT le geste, cadré sur ce que la piste change : c'est là qu'on la reconnaît. Le
+// proto retenu est celui qui dit quoi montrer, sinon la première étape de la piste qui se joue.
+const CADRE = { m: { w: 390, h: 526 }, d: { w: 1280, h: 720 } };
+const attribut = (html, nom) => { const m = new RegExp('<html\\b[^>]*\\b' + nom + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')', 'i').exec(html); return m ? (m[1] || m[2] || '').trim() : ''; };
+function pistesDe(sujet){
+  const P = new Map();
+  for(const proto of protosDe(sujet)){
+    const html = fs.readFileSync(path.join(sujet, 'explorations', '.src', proto + '.html'), 'utf8');
+    const id = (/^[PV]\d+/.exec(attribut(html, 'data-hydra-variante') || attribut(html, 'data-hydra-piste') || attribut(html, 'data-hydra-label')) || [])[0];
+    if(!id) continue;
+    const { gestes, montrer } = lireGestes(html), dit = montrer || (gestes.find(g => g.montrer) || {}).montrer;
+    const e = (gestes[0] || { etapes: [] }).etapes[0] || {}, cible = dit || e.clic || e.dans || e.glisser;
+    if(!P.has(id)) P.set(id, []);
+    P.get(id).push({ proto, html, cible, dit: !!dit, rang: [+attribut(html, 'data-hydra-step') || 1, +attribut(html, 'data-hydra-rank') || 1e6] });
+  }
+  return P;
+}
+async function capturerPistes(envoyer, evenements, sujet, joues, rendus){
+  const exp = path.join(sujet, 'explorations'), k = rendus.m ? 'm' : 'd', dits = [];
+  let faites = 0; const o = await onglet(envoyer, evenements);
+  try {
+    for(const [id, L] of pistesDe(sujet)){
+      if(!L.some(p => joues.includes(p.proto))) continue;
+      const f = path.join(exp, '.shots', nomCapture(id, k));
+      const p = L.filter(x => x.cible).sort((a, b) => b.dit - a.dit || a.rang[0] - b.rang[0] || a.rang[1] - b.rang[1])[0];
+      try { fs.unlinkSync(f); } catch(e){}                       // une capture d'avant ne passe pas pour l'actuelle
+      if(!p){ dits.push(id + ' sans capture : aucun geste, et « montrer » absent'); continue; }
+      const copie = path.join(exp, '.geste-' + process.pid + '-piste-' + id + '.html'); fs.writeFileSync(copie, p.html);
+      try {
+        await ouvrir(o, pathToFileURL(copie).href, VUES[k]);
+        const c = CADRE[k], y = await o.evaluer('(async function(){ var g = window.__hg, q = ' + J(p.cible) + ', el = g.trouver(q) || g.chercher(q)[0]; if(!el) return null;'
+          + ' el.scrollIntoView({ block: el.getBoundingClientRect().height > ' + c.h + ' ? "start" : "center", behavior: "instant" }); await g.calme();'
+          + ' var r = el.getBoundingClientRect(), h = ' + c.h + ', t = r.height > h ? r.top : r.top + r.height / 2 - h / 2;'
+          + ' return scrollY + Math.max(0, Math.min(innerHeight - h, t)); })()');
+        if(y === null){ dits.push(id + ' sans capture : « ' + p.cible + ' » introuvable dans ' + p.proto); continue; }
+        const r = await o.envoyer('Page.captureScreenshot', { format: 'png', clip: { x: 0, y, width: c.w, height: c.h, scale: 1 } });
+        if(r.result && r.result.data){ fs.writeFileSync(f, Buffer.from(r.result.data, 'base64')); faites++; }
+        else dits.push(id + ' sans capture : le navigateur n\'a rien rendu');
+      } catch(e){ dits.push(id + ' sans capture : ' + e.message); }
+      finally { try { fs.unlinkSync(copie); } catch(e){} }
+    }
+  } finally { await o.fermer(); }
+  return { faites, dits };
+}
+
 const protosDe = sujet => { try { return fs.readdirSync(path.join(sujet, 'explorations', '.src')).filter(f => /\.html?$/i.test(f)).map(f => f.replace(/\.html?$/i, '')).sort(); } catch(e){ return []; } };
 
 // Ce que le garde de fin de tour lit : le constat d'un proto TEL QU'IL EST sur le disque, ou null.
@@ -412,7 +463,7 @@ async function principal(argv){
   const R = new Map(), ecrire = (p, r) => { R.set(p, r); ecrireAtomique(cheminConstat(sujet, p), JSON.stringify(r, null, 2)); };
   const nonJoue = (p, raison) => ecrire(p, { empreinte: empreinte(fs.readFileSync(path.join(sujet, 'explorations', '.src', p + '.html'), 'utf8')),
     nonJoue: raison, gestes: [], echecs: [], portes: [], suites: [], captures: [] });
-  const nav = trouverNavigateur();
+  const nav = trouverNavigateur(); let pistes = null;
   if(!nav) protos.forEach(p => nonJoue(p, 'navigateur absent'));
   else {
     const rendus = rendusDuSujet(sujet);
@@ -425,10 +476,18 @@ async function principal(argv){
             catch(e){ nonJoue(p, 'panne de l\'outil (' + e.message + ')'); }
           }
         }));
+        try { pistes = await capturerPistes(envoyer, evenements, sujet, protos, rendus); }
+        catch(e){ pistes = { faites: 0, dits: ['non faites (' + e.message + ')'] }; }
       });
     } catch(e){ protos.filter(p => !R.has(p)).forEach(p => nonJoue(p, 'navigateur en échec (' + e.message + ')')); }
   }
   protos.forEach(p => process.stdout.write(dire(p, R.get(p)) + '\n'));
+  if(pistes){
+    let rendus = []; try { rendus = require(path.join(__dirname, 'md-to-html.js')).rendreAvecCaptures(sujet); }
+    catch(e){ pistes.dits.push('livrables non rendus à nouveau (' + e.message + ')'); }
+    if(pistes.faites) process.stdout.write('captures des pistes : ' + pistes.faites + (rendus.length ? ', posées dans ' + rendus.join(' et ') : '') + '\n');
+    pistes.dits.forEach(x => process.stdout.write('  ? ' + x + '\n'));
+  }
   process.exitCode = protos.some(p => R.get(p).echecs.length) ? 1 : 0;
 }
 

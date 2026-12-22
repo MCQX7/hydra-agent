@@ -41,8 +41,8 @@ the discovery phase: Audit looks at what you have, and Research looks at what ot
 | Deliverable | What it contains |
 |---|---|
 | `01-topic-sheet` | The framing: the problem, the decision metric and its success threshold, the people affected, the scope, the renders (the screen sizes to build for: mobile, desktop or both), how to build the protos (reproduce or explore), how far to go, what has already been decided and what has already been tried. |
-| `02-report` | Findings on what exists, hypotheses, references, options with their critique, then the recommendation. Every claim points to its source. |
-| `03-brief` | For each option: what the screen must show, which components to use, and a composition prompt anyone can reuse in their own tool. |
+| `02-report` | Findings on what exists, hypotheses, references, options with their critique, then the recommendation. It opens on the essentials, and once the protos exist, each option shows its own. Every claim points to its source. |
+| `03-brief` | For each option: what the screen must show, which components to use, and a composition prompt anyone can reuse in their own tool. Your part comes first, the AI's comes last. |
 | `explorations/` | The gallery: one clickable HTML proto per option, in your platform's renders. |
 | Design QA | For the developer: one table per area of the screen, on desktop and mobile, with the expected value, the value measured on the build, the severity and an annotated screenshot. |
 

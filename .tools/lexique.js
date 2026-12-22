@@ -72,6 +72,15 @@ const MOTS = {
   objArbitrage:   M(null, 'arbitrage produit', 'product call'),
   objNonNego:     M('hydra-ideation', 'non-négociable du contexte à trancher', 'context non-negotiable to settle'),
 
+  // Ce que la mise en page déplace (mise-en-page.js)
+  constat:        M('hydra-audit', 'Constat', 'Finding'),
+  annexes:        M('hydra-audit', 'Annexes', 'Appendix'),
+  ecritPar:       M('hydra-audit', 'Écrit par', 'Written by'),
+  risques:        M('hydra-ideation', 'Risques majeurs', 'Major risks'),
+  intention:      M('hydra-ideation', 'Intention reformulée', 'Restated intent'),
+  levier:         M('hydra-ideation', 'levier', 'lever'),
+  recommandation: M(null, ['Recommandation', 'Direction'], ['Recommendation', 'Direction']),
+
   // Recherche (hydra-research)
   titreRecherche: M('hydra-research', 'Research', 'Research'),
 
@@ -85,6 +94,12 @@ const MOTS = {
   refuse:         M('hydra-maquette', 'refusé', 'refused'),
   aucunEcran:     M('hydra-maquette', 'aucun écran existant', 'no existing screen'),
   latitude:       M('hydra-maquette', 'Latitude créative', 'Creative latitude'),
+
+  pistesBrief:    M('hydra-maquette', 'Pistes à composer', 'Options to compose'),
+  assemblage:     M('hydra-maquette', 'Assemblage', 'Assembly'),
+  prompt:         M('hydra-maquette', 'Prompt de composition', 'Composition prompt'),
+  etats:          M('hydra-maquette', 'États à couvrir', 'States to cover'),
+  ecartsBrief:    M('hydra-maquette', 'Écarts relevés à la composition', 'Gaps found while composing'),
 
   // Recette (hydra-recette)
   titreRecette:   M('hydra-recette', 'Recette', 'Design QA'),
@@ -173,6 +188,10 @@ const PAGE = {
   fr: { copier: 'Copier le markdown', copie: 'Copié', sommaire: 'Sommaire',
         fiche: 'Fiche de sujet', rapport: "Rapport d'action", recherche: 'Recherche', brief: "Brief d'exploration",
         recette: 'Recette', livrable: 'Livrable',
+        page: { essentiel: 'L’essentiel', questions: 'Questions qui t’attendent', recommandee: 'Recommandée', risque: 'Risque',
+          risquesCommuns: 'Autres risques', origine: 'D’où partent les pistes', composer: 'Pour composer',
+          composerAide: 'À partir d’ici, tout s’adresse à l’IA qui compose les écrans, celle d’Hydra ou une autre. Tu peux t’arrêter là.',
+          capture: id => 'Proto de la piste ' + id },
         explorations: 'Explorations', pistes: 'Pistes', latitude: 'Latitude créative',
         parcours: n => 'Parcours en ' + n + ' étapes', depuis: k => "Depuis l'étape " + k, existant: 'existant',
         ecranInconnu: 'écran ?', nonComposee: 'non composée', rangInconnu: 'rang ?', rangPartage: n => 'rang ' + n + ' partagé',
@@ -183,6 +202,10 @@ const PAGE = {
   en: { copier: 'Copy markdown', copie: 'Copied', sommaire: 'Contents',
         fiche: 'Topic sheet', rapport: 'Report', recherche: 'Research', brief: 'Exploration brief',
         recette: 'Design QA', livrable: 'Deliverable',
+        page: { essentiel: 'In short', questions: 'Questions waiting for you', recommandee: 'Recommended', risque: 'Risk',
+          risquesCommuns: 'Other risks', origine: 'Where the options come from', composer: 'For composing',
+          composerAide: 'From here on, everything is written for the AI that builds the screens, Hydra’s or another. You can stop here.',
+          capture: id => 'Proto of option ' + id },
         explorations: 'Explorations', pistes: 'Options', latitude: 'Creative latitude',
         parcours: n => 'Journey in ' + n + ' steps', depuis: k => 'From step ' + k, existant: 'current',
         ecranInconnu: 'screen ?', nonComposee: 'not composed', rangInconnu: 'rank ?', rangPartage: n => 'rank ' + n + ' shared',
