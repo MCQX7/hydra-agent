@@ -204,11 +204,12 @@ jamais la réponse.
 
 ## Sorties
 
-- **Structure d'un sujet** `topics/<nom>/` — trois livrables NUMÉROTÉS (l'ordre de
+- **Structure d'un sujet** `topics/<nom>/` — des livrables numérotés (l'ordre de
   lecture), à la RACINE en `.html` :
   - **`01-fiche`** (en anglais `01-topic-sheet`) — le cadrage ; écrit par l'orchestrateur au cadrage express.
   - **`02-rapport`** (`02-report`) — le fruit de la réflexion (constats, hypothèses, pistes,
     critique, convergence, reco) ; écrit par `hydra-audit`, complété par `hydra-ideation`.
+  - **`02-recherche`** (`02-research`) — quand la recherche EST le sujet ; écrit par `hydra-research`.
   - **`03-brief`** (le même en anglais) — le passage à l'exploration visuelle ; écrit par `hydra-maquette`.
   - `.src/` sources markdown · `explorations/` prototypes · `refs/` visuels de
     référence (liés, jamais embarqués) · `inputs/` matériaux déposés.

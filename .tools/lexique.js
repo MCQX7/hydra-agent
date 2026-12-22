@@ -27,6 +27,8 @@ const MOTS = {
   reproduire:     M('hydra-cortex', 'reproduire', 'reproduce'),
   explorer:       M('hydra-cortex', 'explorer', 'explore'),
   nonNegociables: M('hydra-cortex', 'Non-négociables', 'Non-negotiables'),
+  ampleur:        M('hydra-cortex', 'Ampleur', 'Extent'),
+  dejaEssaye:     M('hydra-cortex', 'Déjà essayé ou refusé', 'Already tried or rejected'),
 
   // Rapport (hydra-audit, complété par hydra-ideation)
   titreRapport:   M('hydra-audit', 'Audit', 'Audit'),

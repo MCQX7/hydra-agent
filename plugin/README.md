@@ -40,7 +40,7 @@ the discovery phase: Audit looks at what you have, and Research looks at what ot
 
 | Deliverable | What it contains |
 |---|---|
-| `01-topic-sheet` | The framing: the problem, the decision metric and its success threshold, the people affected, the scope, the renders (the screen sizes to build for: mobile, desktop or both), how to build the protos (reproduce or explore) and what has already been decided. |
+| `01-topic-sheet` | The framing: the problem, the decision metric and its success threshold, the people affected, the scope, the renders (the screen sizes to build for: mobile, desktop or both), how to build the protos (reproduce or explore), how far to go, what has already been decided and what has already been tried. |
 | `02-report` | Findings on what exists, hypotheses, references, options with their critique, then the recommendation. Every claim points to its source. |
 | `03-brief` | For each option: what the screen must show, which components to use, and a composition prompt anyone can reuse in their own tool. |
 | `explorations/` | The gallery: one clickable HTML proto per option, in your platform's renders. |
@@ -51,6 +51,10 @@ what it had to assume. **Step by step**: it stops at the key moments so you can 
 For the protos, which cost the most, you also choose when: **straight away**, or **after
 you've read the brief**, if the options are worth it. Hydra asks you both questions when
 it frames the topic.
+
+It also asks **what has already been tried or rejected**, so it doesn't suggest it again, and
+**how far to go**: change the form of a component, create a new one, or rework the flow.
+An ambitious visual variant is then an option in its own right.
 
 The protos are built in one of two ways, which Hydra works out from your request.
 **Reproduce**: you're reworking an existing screen; the options keep its structure, and
@@ -204,7 +208,7 @@ A head's name is the name of its skill. Three of them are French words: accueil
 | `hydra-cortex` | Runs the topic: framing, order of work, pauses, wrap-up. Apart from the topic sheet, it writes no deliverable. |
 | `hydra-audit` | Assesses what you have (a live page or a design file) and cross-checks it with your documents. It draws findings and hypotheses from it. |
 | `hydra-research` | Looks for what others do and what is proven: screens from real products, live visits to products, public design systems, studies. Every reference is sourced and dated. |
-| `hydra-ideation` | Explores options, critiques them, then picks one based on stated criteria. |
+| `hydra-ideation` | Explores at least five options, critiques them, then picks one based on stated criteria. |
 | `hydra-maquette` | Builds every option into an HTML proto, using the components from your libraries. |
 | `hydra-writer` | Checks the copy in the protos against your tone of voice guidelines, or your product's tone. |
 | `hydra-recette` | The design QA: compares the design with the build, with numbers, for the developer. |
@@ -245,8 +249,9 @@ on their own. If one of them fails to start, Hydra says so once, without blockin
 | `proto-frame.js` | Assembles a topic's gallery of protos, and checks that every option has its proto and that its buttons respond. | No gallery, and an option without a proto goes unnoticed. |
 | `proto-shot.js` | Captures each proto in the renders the topic sheet asks for, so the head sees what it built. | The head doesn't see its render: overflowing text or overlapping blocks slip through. |
 | `proto-planche.js` | Places a proto's screenshot next to its benchmark references, at the same width, to judge its level by eye. | The proto is judged from memory, without the reference in view. |
+| `proto-gestes.js` | Plays each gesture of a proto to its end, with a real mouse and keyboard, and checks that the result is in view. | A button that opens a dead end, or an addition that lands off screen, goes unnoticed. |
 | `rendus.js` | Reads the requested renders (mobile, desktop or both) from the topic sheet. | Every proto comes out in both mobile and desktop. |
-| `hydra-qa-gate.js` | End-of-turn check. It blocks as long as new screenshots haven't been looked at, or a design QA's counts don't match its table. | A corrected proto can go out without being reviewed. |
+| `hydra-qa-gate.js` | End-of-turn check. It blocks as long as new screenshots haven't been looked at, gestures haven't been played or don't reach their end, or a design QA's counts don't match its table. | A corrected proto can go out without being reviewed. |
 | `hydra-mesure.js` | Measures the actual values of the build (sizes, colours, positions) for the design QA. | The design QA can't put numbers on its gaps. |
 | `hydra-bilan.js` | During the session, flags a document dropped in but never read, research done outside the Research head, files read from another topic, or an instruction file that isn't Hydra's. | These slips go unnoticed. |
 | `hydra-dossier.js` | With the plugin: creates the mission folder, updates its rules each time a session starts, and silences the tools outside a mission folder. | No mission folder, and after an update, the old rules stay in place with no warning. |

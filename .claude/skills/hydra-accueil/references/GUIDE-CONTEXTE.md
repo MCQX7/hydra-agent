@@ -46,6 +46,8 @@ charte réglementaire. C'est le fichier où la précision rapporte le plus :
   mots que tout le monde comprend ;
 - **les contraintes de faisabilité** — ce que l'équipe produit peut absorber : une
   piste irréaliste pour elle ne sert à rien ;
+- **le déjà essayé** — les idées testées puis refusées, et pourquoi. Rien à préparer :
+  Hydra pose la question à chaque sujet et te propose la ligne ;
 - **ton quotidien** — ton rôle, qui te donne les sujets, qui valide, les rituels.
 
 **Les outils** : un par ligne, sous son rôle (design, benchmark, analytics,

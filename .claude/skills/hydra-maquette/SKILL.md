@@ -50,7 +50,8 @@ la structure, le nombre d'écrans et le point d'entrée quand on explore. Une co
 plateforme bien exécutée n'est pas un manque d'ambition ; une rupture mal exécutée n'est pas
 une divergence, c'est un brouillon. Jamais un composant inventé pour faire original
 (cf. Ancrage) ; DS insuffisant pour la forme → signaler le manque, le convenu devient
-l'honnête réponse.
+l'honnête réponse. Redessiner la forme d'un composant qui existe n'est pas en inventer un :
+quand l'ampleur est « variante graphique », c'est la demande (§ Régime de composition).
 
 ## Ancrage (source de vérité)
 1. **Lire le design system du projet d'ABORD** (son index, puis ce qu'il décrit) :
@@ -126,6 +127,15 @@ diffèrent par ce qui est fixe d'une piste à l'autre.
   explorer sinon — et le déclarer au brief en une ligne, jamais le supposer en silence. Une
   demande du designer qui dit « carte blanche », « nouveau parcours », « ose » vaut explorer.
 
+**L'ampleur dit jusqu'où change le composant du levier** (fiche, champ « Ampleur » ; rapport,
+ligne de la piste). En **variante graphique**, il garde sa fonction, sa place et ses gestes :
+toute l'ambition va à sa forme, et elle s'y voit au premier regard, à côté de l'existant. Quand
+la demande porte sur l'écran, la forme est celle de l'écran entier : garder partout les mêmes
+blocs au même endroit et n'en redessiner qu'un est une réponse trop étroite. Une
+forme que le design system n'a pas se compose avec ses seules fondations et se signale comme
+un schéma (§ Ancrage) ; retomber sur le composant existant à peine retouché n'est pas une
+réponse, c'est l'existant.
+
 ## Juger contre les références
 Les captures d'apps en production que la recherche a rangées dans `refs/` (le benchmark du
 sujet) sont la barre d'exécution. Elles **jugent** le rendu ; elles ne fournissent **jamais**
@@ -176,8 +186,11 @@ dit ce que le levier MONTRE, pas seulement sa forme : ce que la personne voit, l
 au moment décisif — l'information, le texte, la donnée qui font que le levier fonctionne.
 « Une carte », « trois boutons », « un panneau » nomment un conteneur ; sans son contenu, le
 proto compose une coquille ;
-latitude créative (2-3 directions libres, dont **au moins une COMPOSÉE en variante**,
-pas seulement signalée ; une variante porte l'id de la piste qu'elle re-forme, ou aucun
+latitude créative — en plus des pistes, **ce qu'aucune d'elles ne montre**, sur l'écran que la
+demande désigne : un texte ou un prix changé, un écran secondaire habillé, une idée écartée
+qui revient n'en sont pas. L'effort va d'abord aux pistes : une direction assez forte pour se
+défendre seule en est une, et remplace la plus faible. Sans variante qui tienne, la section dit
+« aucune » (une variante proposée se compose, pas seulement signalée ; elle porte l'id de la piste qu'elle re-forme, ou aucun
 si transversale, et son propre id — `V` suivi d'un numéro — en titre au brief comme en
 `data-hydra-variante` sur ses protos ; elle ne compte pas comme couverture).
 Test : un tiers agit à partir du brief, le rapport à un clic pour la justification.
@@ -222,7 +235,7 @@ Assemblage : [le levier déterminant, et ce qui le rend utilisable]
 
 ## Latitude créative
 ### V1 — [nom de la variante] *(re-forme P… · ou transversale)*
-[la direction composée] · [les autres directions, une ligne chacune]
+[la direction composée, et ce qu'aucune piste ne montre — ou, sans variante, « aucune » à la place du titre et de cette ligne]
 
 ## États à couvrir
 - …
@@ -230,7 +243,7 @@ Assemblage : [le levier déterminant, et ce qui le rend utilisable]
 ## Écarts relevés à la composition
 [ce qui s'écarte de l'observé, assumé ou découvert, daté]
 ```
-*En anglais (CLAUDE.md § Sorties, Langue), ce gabarit prend ces formes et aucune autre — les contrôles les lisent :* Brief d'exploration → Exploration brief · Écrans → Screens · composés → composed · non composés — en attente de la relecture du designer → not composed — awaiting the designer's review · Écrit par → Written by · Repères → Key · Langage visuel → Visual language · Manques du design system → Design system gaps · Niveau visé → Target level · Source du chrome → Chrome source · Élément → Element · Statut → Status · Fait → Evidence · lié → linked · écarté → discarded · refusé → refused · Socle observé → Observed base · Écran → Screen · Bloc → Block · Identifiant → Identifier · aucun écran existant → no existing screen · Parcours et étapes → Journey and steps · Pistes à composer → Options to compose · Structure → Structure · châssis commun → shared frame · Assemblage → Assembly · Prompt de composition → Composition prompt · Latitude créative → Creative latitude · re-forme P… → reshapes P… · transversale → cross-cutting · États à couvrir → States to cover · Écarts relevés à la composition → Gaps found while composing. Restent tels quels : Date, Protos, Capture, et les identifiants. Les textes des protos, eux, suivent la langue du produit.
+*En anglais (CLAUDE.md § Sorties, Langue), ce gabarit prend ces formes et aucune autre — les contrôles les lisent :* Brief d'exploration → Exploration brief · Écrans → Screens · composés → composed · non composés — en attente de la relecture du designer → not composed — awaiting the designer's review · Écrit par → Written by · Repères → Key · Langage visuel → Visual language · Manques du design system → Design system gaps · Niveau visé → Target level · Source du chrome → Chrome source · Élément → Element · Statut → Status · Fait → Evidence · lié → linked · écarté → discarded · refusé → refused · Socle observé → Observed base · Écran → Screen · Bloc → Block · Identifiant → Identifier · aucun écran existant → no existing screen · Parcours et étapes → Journey and steps · Pistes à composer → Options to compose · Structure → Structure · châssis commun → shared frame · Assemblage → Assembly · Prompt de composition → Composition prompt · Latitude créative → Creative latitude · aucune → none · re-forme P… → reshapes P… · transversale → cross-cutting · États à couvrir → States to cover · Écarts relevés à la composition → Gaps found while composing. Restent tels quels : Date, Protos, Capture, et les identifiants. Les textes des protos, eux, suivent la langue du produit.
 
 ### Source du chrome — un tableau, rempli AVANT la première ligne de proto
 Une ligne par élément du chrome non reconstructible en CSS (logo, badges,
@@ -248,6 +261,9 @@ d'autre :
   Approximer n'est licite qu'outil indisponible ou asset introuvable (« ne pas l'avoir
   ouvert n'en est pas un cas »), **et une approximation fait l'esquisse** : elle se
   compose comme telle, elle ne se déguise pas en asset fini.
+Un fond, un motif ou une illustration que ni l'existant ni le design system ne portent est un
+asset comme un autre : il ne se dessine pas en silence. La piste s'en passe, ou il se compose en
+esquisse et s'inscrit aux manques du design system.
 **Le tableau clôt la recherche** : on cesse de relancer l'outil quand on tient un refus
 citable, et c'est ce refus qu'on écrit. Une capture donne à VOIR l'asset, jamais le
 fichier.
@@ -478,8 +494,23 @@ une violation y devient un écart daté, et rien ne se déclare quand ils le son
   un cadre qui plante dans la galerie alors que le proto seul tourne est une panne d'outil,
   dite au message de fin de tour. Un proto
   mort se regarde, il ne se juge pas — et un levier d'interaction ne s'éprouve pas sur une
-  image. Ce que les captures montrent reste l'état de CHARGEMENT : ce qu'un clic révèle se
-  vérifie à l'œil, dans la galerie, par le designer (cf. portée des captures, plus bas).
+  image.
+- **Un geste va au bout.** Répondre au clic ne suffit pas : chaque geste qu'une piste propose
+  mène à ce que sa phrase du rapport dit qu'on obtient, et ce résultat est sous les yeux de la
+  personne quand elle a fini, sans défiler. En variante graphique, la fin est celle que le
+  composant existant promet ; dans un parcours, celle de l'écran de l'étape.
+- **Les gestes se déclarent dans le proto et se jouent avant de livrer**, vraie souris et vrai
+  clavier : `node .tools/proto-gestes.js <sujet>` (son en-tête donne la forme de la
+  déclaration). Un geste s'arrête à la fin de l'intention, jamais au premier clic : si la piste
+  fait composer quelque chose, le geste le compose. Sa preuve est ce que la personne a obtenu,
+  pas un message ni l'objet encore vide. Une piste qui ne propose aucun geste le déclare, avec
+  son motif.
+- **Ce que l'outil rend** : un échec est une panne, et se corrige dans le proto, jamais en
+  raccourcissant le geste. Une **porte** (un contrôle qui ouvre du neuf et qu'aucun geste
+  n'emprunte) reçoit son geste si la piste l'a composée ; reproduite de l'existant, elle peut
+  rester. Une **suite** (un contrôle apparu en route) qui ne mène à rien se branche ou se
+  retire. Les écrans finaux capturés se regardent avec les autres. Gestes non joués : comme une
+  capture impossible, le contrôle change de main (Portée des captures, plus bas).
 - **QA en passes bornées** : composer complet, inspecter une fois TOUS les écrans de
   toutes les pistes, dans les rendus de la fiche, corriger en un lot, **re-capturer et re-regarder les seuls écrans du lot**,
   s'arrêter — pas de polissage sans fin. Ce qu'on inspecte, ce sont les CAPTURES écrites
@@ -512,8 +543,8 @@ une violation y devient un écart daté, et rien ne se déclare quand ils le son
   ligne d'état de la galerie qui dit faux, une capture qui ne sort pas — n'est pas un
   écart de composition : elle se dit au message de fin de tour, jamais dans le brief.
 - **Portée des captures** : le jeu de vues a une portée que l'outil documente, et elle a
-  des trous par construction (ce qui n'apparaît qu'à un certain défilement, ce qui dépend
-  d'une interaction). Une exigence dont la violation tombe hors de cette portée se vérifie
+  des trous par construction (ce qui n'apparaît qu'à un certain défilement ; ce qui dépend
+  d'une interaction, que seuls les écrans finaux des gestes joués montrent). Une exigence dont la violation tombe hors de cette portée se vérifie
   là où elle vit, et le fait se déclare : « je l'ai regardée » ne vaut que pour ce que la
   vue montre. **Capture impossible : le contrôle ne disparaît pas, il CHANGE DE MAIN.**
   L'état de la galerie le signale (il arrive à l'écriture d'un proto quand il change ; il

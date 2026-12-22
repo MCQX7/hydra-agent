@@ -1,5 +1,24 @@
 # Ce qui change d'une version à l'autre
 
+## 2.3 — 22 décembre 2026
+
+### Nouveau
+
+- **Ce qui a déjà été essayé, et l'ampleur visée.** Au cadrage, Hydra demande quelles idées
+  ont été testées ou refusées, et jusqu'où aller : variante graphique, composant, parcours,
+  ou ouvert. La fiche garde les deux réponses ; en fin de sujet, Hydra propose de noter les
+  refus dans `mission.md` (§ Déjà essayé, à ajouter à la main dans un contexte existant).
+- **Une variante graphique ambitieuse est une vraie piste** quand l'ampleur visée est
+  graphique ou ouverte : les pistes diffèrent alors par ce que la forme fait comprendre.
+- **Cinq pistes au minimum, toutes pertinentes**, au lieu de trois : une piste faible se
+  remplace, et un rapport qui en porte moins est signalé. Les variantes viennent en plus,
+  quand elles montrent ce qu'aucune piste ne montre.
+- **Une demande purement visuelle reste visuelle** : la façon de faire ne change pas d'une
+  piste à l'autre. Un décor absent du design system ne se dessine plus en silence.
+- **Chaque geste va au bout.** Le nouvel outil `.tools/proto-gestes.js` joue les gestes des
+  protos avec une vraie souris et un vrai clavier : impasse, résultat hors de l'écran, saisie
+  coupée ou bouton recouvert se corrigent avant de livrer. Le contrôle de fin de tour le réclame.
+
 ## 2.2.1 — 21 décembre 2026
 
 ### Corrigé

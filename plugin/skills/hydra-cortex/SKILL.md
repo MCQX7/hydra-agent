@@ -116,6 +116,14 @@ sauté si le designer l'a déjà exprimé :
   context/users.md) — quelles combinaisons sont touchées et ce que chacune
   exige. Jamais un persona unique plaqué sur le sujet.
 - **Périmètre et déjà-tranché** : ce qui est hors jeu, ce qui est déjà décidé.
+- **Ce qui a déjà été essayé ou refusé** sur ce parcours — quelles idées, sur quel support,
+  quand, et pourquoi si on le sait. Posée à chaque sujet qui ira jusqu'aux pistes, sauf si la
+  demande y répond ; ce que `mission.md` § Déjà essayé porte se rappelle dans la question.
+- **L'ampleur visée**, posée avec elle, sauf si la demande la dit : **variante graphique** (la
+  forme change, d'un composant ou de l'écran entier, pas ce qu'on y fait), **composant** (nouveau, ou
+  qui fonctionne autrement), **parcours** (les étapes changent), ou **ouverte**.
+  D'un trait, ces deux questions n'arrêtent pas le run : elles partent avec celle des protos
+  quand elle se pose ; sinon, « non répondu » et ampleur ouverte, dits en tête du rapport.
 - **Les rendus des protos** : les plateformes où vit le parcours du sujet, d'après
   `mission.md` et la demande — une appli → mobile ; un site → mobile et desktop ; un
   outil de bureau → desktop. Doute : le demander ; en run d'un trait, prendre la
@@ -129,7 +137,8 @@ sauté si le designer l'a déjà exprimé :
   composition). Elle se déduit de la demande (« carte blanche », « nouveau parcours »,
   « ose » → explorer ; un écran existant à retoucher → reproduire) ; doute : le
   demander ; en run d'un trait, prendre la lecture la plus proche de la demande et le
-  consigner. Elle s'écrit dans le champ « Composition » de la fiche, que les outils
+  consigner. L'ampleur ne la remplace pas : une variante graphique avec
+  carte blanche sur l'interface reste explorer ; parcours vaut toujours explorer. Elle s'écrit dans le champ « Composition » de la fiche, que les outils
   lisent.
 Les réponses forment la **fiche du sujet** (`topics/<nom>/01-fiche`) ; tout
 l'aval s'y réfère. Elle porte ce qui est TRANCHÉ ; un item resté sans réponse n'y
@@ -141,7 +150,7 @@ propre au client). Sa structure est ce gabarit, et lui seul :
 
 ```markdown
 # Fiche de sujet — [Sujet]
-**Date :** … · **Mode :** [d'un trait / séquencé] · **Rendus :** [mobile / desktop / mobile et desktop] · **Protos :** [dans la foulée / après relecture du brief] · **Composition :** [reproduire / explorer] · Demande : [la demande du designer, en une phrase ; le dépôt complet dans `inputs/`]
+**Date :** … · **Mode :** [d'un trait / séquencé] · **Rendus :** [mobile / desktop / mobile et desktop] · **Protos :** [dans la foulée / après relecture du brief] · **Composition :** [reproduire / explorer] · **Ampleur :** [variante graphique / composant / parcours / ouverte / sans objet, si la demande s'arrête avant les pistes] · Demande : [la demande du designer, en une phrase ; le dépôt complet dans `inputs/`]
 **Inputs :** [ce qui a été trouvé] · manque : [tout ce qui manque, en une ligne]
 
 ## Le problème
@@ -155,6 +164,7 @@ propre au client). Sa structure est ce gabarit, et lui seul :
 
 ## Périmètre et déjà-tranché
 [ce qui est dans le périmètre · ce qui est hors jeu, d'après la demande, le designer ou le contexte · ce qui est déjà décidé, garde-fous du sujet compris]
+**Déjà essayé ou refusé :** [chaque idée · support et date · résultat ou motif, « motif inconnu » s'il l'est · ou « rien, d'après le designer » · ou « non répondu »]
 **Non-négociables :** [chacun nommé, avec le fichier et la section de `context/` qui le porte · ou « aucun déclaré — lu : » suivi des fichiers de `context/` lus]
 
 ## Données décisives à aller chercher
@@ -164,7 +174,7 @@ propre au client). Sa structure est ce gabarit, et lui seul :
 | Terme | Source | Statut |
 |---|---|---|
 ```
-*En anglais (CLAUDE.md § Sorties, Langue), ce gabarit prend ces formes et aucune autre — les contrôles les lisent :* Fiche de sujet → Topic sheet · Date → Date · Mode → Mode · d'un trait → in one go · séquencé → step by step · Rendus → Renders · mobile et desktop → mobile and desktop · Protos → Protos · dans la foulée → straight away · après relecture du brief → after the brief is reviewed · Composition → Composition · reproduire → reproduce · explorer → explore · Demande → Request · Inputs → Inputs · manque → missing · Le problème → The problem · non fixé → not set · KPI décisionnel et seuil de succès → Decision KPI and success threshold · Cible → Target · Périmètre et déjà-tranché → Scope and already decided · Non-négociables → Non-negotiables · aucun déclaré — lu : → none declared — read: · Données décisives à aller chercher → Decisive data to fetch · Termes relevés → Terms noted · Terme → Term · Statut → Status · à définir → to define · défini → defined · écarté → discarded.
+*En anglais (CLAUDE.md § Sorties, Langue), ce gabarit prend ces formes et aucune autre — les contrôles les lisent :* Fiche de sujet → Topic sheet · Date → Date · Mode → Mode · d'un trait → in one go · séquencé → step by step · Rendus → Renders · mobile et desktop → mobile and desktop · Protos → Protos · dans la foulée → straight away · après relecture du brief → after the brief is reviewed · Composition → Composition · reproduire → reproduce · explorer → explore · Ampleur → Extent · variante graphique → visual variant · composant → component · parcours → flow · ouverte → open · sans objet → not applicable · Demande → Request · Inputs → Inputs · manque → missing · Le problème → The problem · non fixé → not set · KPI décisionnel et seuil de succès → Decision KPI and success threshold · Cible → Target · Périmètre et déjà-tranché → Scope and already decided · Déjà essayé ou refusé → Already tried or rejected · rien, d'après le designer → nothing, per the designer · non répondu → not answered · motif inconnu → reason unknown · Non-négociables → Non-negotiables · aucun déclaré — lu : → none declared — read: · Données décisives à aller chercher → Decisive data to fetch · Termes relevés → Terms noted · Terme → Term · Statut → Status · à définir → to define · défini → defined · écarté → discarded.
 
 - **Run d'un trait** : toutes les phases sans pause. Les questions que les
   skills poseraient sont consignées en tête de rapport dans « Questions de
@@ -493,7 +503,11 @@ règles transverses, plus des règles par fichier.
 
 **`mission.md` — quasi lecture seule**
 
-- N'AUTORISE en auto que : proposer un terme de vocabulaire (en `[à confirmer]`).
+- Hydra n'y propose de lui-même que deux choses : un terme de vocabulaire (en `[à
+  confirmer]`) et une ligne de § Déjà essayé.
+- § Déjà essayé : ce que le designer a dit essayé ou refusé pendant un sujet se PROPOSE en
+  fin de sujet — l'idée, le support, la date, le motif —, pour que le sujet suivant ne
+  repose pas la question ni ne ressorte l'idée. Écrit après son accord.
 - Toute modification de fond (périmètre, cadre réglementaire, circuit,
   contraintes) = événement, jamais capitalisation silencieuse : la signaler
   et attendre validation explicite.

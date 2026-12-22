@@ -154,6 +154,8 @@ function lintStructure(md, mdPath){
   const orphelines = !rapport ? [] : pistes.filter(p => p.obj && !new RegExp('(^|[^\\w])' + p.id + '(?!\\d)').test(q)).map(p => p.id);
   if (orphelines.length) gaps.push('piste(s) portant une objection hors autorité, nommée(s) par aucune entrée de « Questions de cadrage non résolues » : '
     + orphelines.join(', ') + ' — la décision attendue n\'a pas de trace');
+  // Minimum de pistes ← hydra-ideation, étape 1 : cinq, sauf demande du designer.
+  if (rapport && pistes.length && pistes.length < 5) gaps.push(pistes.length + ' piste(s) sur 5 au minimum (hydra-ideation, étape 1) — retourner chercher les manquantes avant de composer, sauf si le designer en a demandé moins');
   // Une section Pistes sans aucun titre « ### P… » (hydra-ideation § Récap, gabarit) : la
   // correspondance n'a rien lu, et elle le dit plutôt que de passer pour propre.
   if (rapport && secPistes && !pistes.length) gaps.push('section Pistes sans piste en titre « ### P… » (gabarit de l\'idéation) — correspondance piste ↔ question de cadrage non vérifiée');
@@ -180,6 +182,12 @@ function lintStructure(md, mdPath){
   const fiche = LX.estLivrable('fiche', mdPath);
   if (fiche && !LX.re('nonNegociables', '^\\*\\*', '\\s*:\\*\\*', 'm').test(md))
     gaps.push("fiche sans ligne « Non-négociables : » — les non-négociables du contexte n'ont pas été relevés");
+  // Les deux questions du cadrage que le designer ne devance jamais : leur trace, même négative
+  //   (« rien », « non répondu », « sans objet »). Sans elle, rien ne dit qu'elles ont été posées.
+  if (fiche && !LX.re('dejaEssaye', '^\\*\\*', '\\s*:\\*\\*', 'm').test(md))
+    gaps.push("fiche sans ligne « Déjà essayé ou refusé : » — la question a-t-elle été posée au designer ? (hydra-cortex, cadrage)");
+  if (fiche && !LX.re('ampleur', '\\*\\*', '\\s*:\\*\\*').test(md))
+    gaps.push("fiche sans champ « Ampleur : » — l'ampleur visée n'est pas fixée (hydra-cortex, cadrage)");
   return gaps;
 }
 

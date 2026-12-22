@@ -64,13 +64,21 @@ Ne jamais critiquer ni proposer sans avoir explicité :
 - Si l'un des trois manque et n'est pas déductible → **poser la question, ne
   pas inventer** (en run d'un trait : consigner la question et l'hypothèse
   prise, cf. `hydra-cortex`).
+- **Ce qui a déjà été essayé ou refusé, et l'ampleur visée** : dans la fiche ; sans fiche,
+  les demander (`hydra-cortex`, § Cadrage express).
 - **Reformuler l'intention en une phrase** et la faire valider avant d'aller
   plus loin (en run d'un trait : l'afficher comme hypothèse de travail).
 
 ## Étape 1 — DIVERGER (ouvrir l'espace)
 
-- Proposer **au moins 3 pistes qui diffèrent en NATURE, pas en degré** —
-  **pas** trois variantes cosmétiques du même écran. Pour forcer la largeur,
+- Proposer **cinq pistes au minimum, six si le sujet les porte, toutes pertinentes, qui diffèrent en NATURE, pas en
+  degré** — **pas** des variantes cosmétiques du même écran. Une piste faible se
+  remplace, elle ne se garde pas pour faire le compte et ne se retire pas pour finir plus
+  tôt : la première idée qui vient sur un levier est rarement la meilleure, on y retourne.
+  Aucun sujet ne dispense du minimum, et il n'y a pas de motif à écrire pour faire moins :
+  quand la cinquième ne vient pas, reprendre les leviers non joués et les formes écartées, et
+  prendre un risque — une piste osée que le designer refuse vaut mieux qu'une piste absente.
+  Seul le designer peut en demander moins. Pour forcer la largeur,
   balayer les leviers et en changer à chaque piste :
   - **structure de l'offre** — changer CE QUI est proposé (composition,
     regroupement, granularité) ;
@@ -84,8 +92,10 @@ Ne jamais critiquer ni proposer sans avoir explicité :
   - **point d'entrée** — changer D'OÙ l'on arrive et ce qu'on voit en premier
     (le choix, la proposition déjà faite, le résultat, le contexte) ;
   - **structure du parcours** — changer COMBIEN d'écrans et dans quel ordre
-    (tout sur un écran, pas à pas, une feuille par-dessus l'écran d'où l'on vient).
-  Trois pistes = trois leviers différents. Ces leviers sont des AXES de
+    (tout sur un écran, pas à pas, une feuille par-dessus l'écran d'où l'on vient) ;
+  - **forme du composant** — changer CE QUE LE COMPOSANT FAIT COMPRENDRE avant qu'on y
+    touche, sans changer ce qu'on y fait (ampleur « variante graphique » ou « ouverte »).
+  Un levier différent par piste. Ces leviers sont des AXES de
   divergence, jamais un stock de solutions : ne pas recycler une solution
   d'un sujet précédent au motif qu'elle illustre bien un levier.
 - **Plusieurs formes par levier, la plus forte retenue.** Pour chaque levier,
@@ -94,6 +104,25 @@ Ne jamais critiquer ni proposer sans avoir explicité :
   qu'elles demandent à la personne, retenir la plus forte, et noter les autres
   en « Écartés » avec le motif — une ligne par levier, aucun levier sans sa
   comparaison.
+- **L'ampleur visée dit où la divergence se joue** (fiche, champ « Ampleur » ; absente :
+  ouverte). Chaque piste écrit la sienne sur sa ligne : c'est ce qu'elle demande à développer.
+  - **Variante graphique** : ce qu'on vient faire ne change pas. Un composant garde sa place et
+    ses gestes ; quand la demande porte sur l'écran, c'est l'écran entier qui change de forme —
+    ce qui l'occupe, ce qui passe au second plan, ce qui ne s'ouvre qu'au besoin. Toutes les
+    pistes jouent sur le levier « forme du composant », donc ni « un levier par piste » ni « la
+    plus forte retenue » ne s'appliquent : chaque forme qui fait comprendre autre chose est une
+    piste à part entière, composée et comptée comme telle, jamais une latitude créative. Le
+    même composant avec une autre couleur ou un autre libellé n'en est toujours pas une.
+    Demande purement visuelle (« exploration UI », « plus esthétique », « rafraîchir ») : la
+    façon de faire est la même dans toutes les pistes, elle ne se réinvente pas. Elles diffèrent
+    par ce qui domine, l'échelle, la densité, la matière et la place donnée à la marque ; une
+    mécanique nouvelle qui mérite d'être vue se propose à part, et se dit hors demande.
+  - **Composant** ou **parcours** : les autres leviers ; une forme seule y reste une variante.
+  - **Ouverte** : les pistes couvrent les ampleurs que le sujet permet, de la variante
+    graphique poussée au bout à la plus lourde, pour que le designer arbitre aussi l'effort.
+- **Une idée que la fiche dit déjà essayée ou refusée** ne revient que si un fait la distingue
+  de cet essai (autre support, cause de l'échec levée) ; la piste le dit, et elle ne porte pas
+  la recommandation. Sans ce fait, elle va en « Écartés », avec le motif du refus.
 - **Couvrir chaque lecture du problème** : si le cadrage a challengé
   l'objectif déclaré du designer, les pistes couvrent LES DEUX lectures — au
   moins une piste sérieuse et honnête pour l'objectif déclaré (dans les
@@ -119,9 +148,10 @@ Ne jamais critiquer ni proposer sans avoir explicité :
   refaire une, ou déclarer l'une variante de l'autre. Un découpage en étapes
   différent ne fait une piste que s'il change ce que la personne voit d'abord ou ce
   qu'elle fait ; le même parcours coupé autrement est une variante. Une différence
-  de couleur, de taille, de ton, d'ordre des mêmes blocs ou de forme d'un composant
-  est une variante, jamais une piste. La phrase s'écrit au rapport, sur la ligne de
-  la piste.
+  de couleur, de taille, de ton ou d'ordre des mêmes blocs est une variante, jamais une
+  piste. Pour une piste d'ampleur « variante graphique », où ce qu'on fait ne change pas, la
+  phrase devient « la personne remarque d'abord X, comprend Y avant d'agir » : elle dit ce
+  qui est compris, pas la forme qui le fait comprendre, et se compare de même. La phrase s'écrit au rapport, sur la ligne de la piste.
 - **Le régime de composition borne les leviers** (fiche, champ « Composition ») : en
   régime reproduire, les pistes partagent le châssis de l'existant, donc les leviers
   « point d'entrée » et « structure du parcours » ne s'y composent pas. Une piste
@@ -212,7 +242,7 @@ contrôle de correspondance la lisent :
 *Intention reformulée : … · Origine : ce qui vient de l'input, l'apport de l'analyse.*
 
 ### P1 — [nom de la piste]
-[étiquette] · levier : … — ce que la piste fait pour la personne. *En une phrase :* la personne voit d'abord …, fait …, obtient …. *Pari :* … *Sacrifie :* … *Ancrage :* ce que la référence montre (B* ou R*).
+[étiquette] · levier : … · ampleur : … — ce que la piste fait pour la personne. *En une phrase :* la personne voit d'abord …, fait …, obtient … (ampleur « variante graphique » : remarque d'abord …, comprend … avant d'agir). *Pari :* … *Sacrifie :* … *Ancrage :* ce que la référence montre (B* ou R*).
 
 ### Écartés
 [une ligne par levier : « formes A, B → A retenue, motif » ; puis les angles abandonnés en amont, groupés par motif]
@@ -220,7 +250,7 @@ contrôle de correspondance la lisent :
 ## Risques majeurs
 - **[nom de la piste]** (P1) — si [X], alors la personne [Y].
 ```
-*En anglais (CLAUDE.md § Sorties, Langue), ce gabarit prend ces formes et aucune autre — les contrôles les lisent :* Pistes explorées → Options explored · Intention reformulée → Restated intent · Origine → Origin · levier → lever · En une phrase → In one sentence · la personne voit d'abord …, fait …, obtient … → the person first sees …, does …, gets … · demande le régime explorer → needs the explore regime · Pari → Bet · Sacrifie → Gives up · Ancrage → Grounding · Écartés → Discarded · « formes A, B → A retenue » donne « forms A, B → A kept » · Risques majeurs → Major risks · si [X], alors la personne [Y] → if [X], then the person [Y]. Une objection hors autorité s'écrit dans ces termes : capacité non établie → capability not established · décision produit → product decision · arbitrage produit → product call · non-négociable du contexte à trancher → context non-negotiable to settle.
+*En anglais (CLAUDE.md § Sorties, Langue), ce gabarit prend ces formes et aucune autre — les contrôles les lisent :* Pistes explorées → Options explored · Intention reformulée → Restated intent · Origine → Origin · levier → lever · ampleur → extent (valeurs : celles de la fiche) · En une phrase → In one sentence · la personne voit d'abord …, fait …, obtient … → the person first sees …, does …, gets … · remarque d'abord …, comprend … avant d'agir → first notices …, understands … before acting · demande le régime explorer → needs the explore regime · Pari → Bet · Sacrifie → Gives up · Ancrage → Grounding · Écartés → Discarded · « formes A, B → A retenue » donne « forms A, B → A kept » · Risques majeurs → Major risks · si [X], alors la personne [Y] → if [X], then the person [Y]. Une objection hors autorité s'écrit dans ces termes : capacité non établie → capability not established · décision produit → product decision · arbitrage produit → product call · non-négociable du contexte à trancher → context non-negotiable to settle.
 
 La Direction recommandée, le prochain pas (aux Actions) et les questions ouvertes
 prennent leur place dans le gabarit du rapport — une décision à prendre en « Questions
@@ -243,7 +273,8 @@ n'écarte JAMAIS la piste de la composition.
   (ou consigner l'hypothèse en run d'un trait).
 - **La décision appartient au designer** — l'agent éclaire, il ne décide pas.
 - **Alternatives en NATURE, pas en degré** — trois variantes du même écran ne
-  sont pas trois pistes.
+  sont pas trois pistes ; quand l'ampleur visée est graphique, la nature d'une piste est ce
+  que sa forme fait comprendre.
 
 ## Ce que ce skill NE fait PAS
 

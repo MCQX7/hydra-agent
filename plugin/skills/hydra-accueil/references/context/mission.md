@@ -53,6 +53,13 @@
 > d'outillage, sujets sensibles en interne. Une piste doit être réaliste pour
 > cette équipe, pas idéale dans l'absolu.
 
+## Déjà essayé
+
+> Les idées déjà testées, retirées ou refusées sur les produits de la mission, pour
+> qu'Hydra ne les ressorte pas. Se remplit au fil des sujets : Hydra te demande au
+> cadrage, et te propose la ligne en fin de sujet.
+> Une ligne par idée : - **idée** : parcours et support · date · résultat ou motif.
+
 ## La mission au quotidien
 
 > Le rôle du designer, le circuit de décision (qui donne les sujets, qui

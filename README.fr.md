@@ -41,7 +41,7 @@ regarde ce qui se fait ailleurs.
 
 | Livrable | Ce qu'il contient |
 |---|---|
-| `01-fiche` | Le cadrage : le problème, l'indicateur qui tranchera et son seuil, les personnes touchées, le périmètre, les rendus (mobile, desktop), la façon de composer les protos (reproduire ou explorer) et ce qui est déjà décidé. |
+| `01-fiche` | Le cadrage : le problème, l'indicateur qui tranchera et son seuil, les personnes touchées, le périmètre, les rendus (mobile, desktop), la façon de composer les protos (reproduire ou explorer), l'ampleur visée, ce qui est déjà décidé et ce qui a déjà été essayé. |
 | `02-rapport` | Les constats sur l'existant, les hypothèses, les références, les pistes avec leur critique, puis la recommandation. Chaque affirmation renvoie à sa source. |
 | `03-brief` | Pour chaque piste : ce que l'écran doit montrer, avec quels composants, et un texte de composition que n'importe qui peut reprendre dans son propre outil. |
 | `explorations/` | La galerie : un proto HTML par piste, qu'on peut manipuler, dans les rendus de ta plateforme. |
@@ -52,6 +52,10 @@ ce qu'il a dû supposer. **Par étapes** : il s'arrête aux moments clés pour q
 tranches. Pour les protos, qui coûtent le plus, tu choisis aussi le moment : **tout de
 suite**, ou **après avoir lu le brief**, si les pistes en valent la peine. Hydra te pose
 ces deux questions au cadrage.
+
+Il te demande aussi **ce qui a déjà été essayé ou refusé**, pour ne pas te le reproposer, et
+**l'ampleur visée** : changer la forme d'un composant, en créer un nouveau, ou revoir le
+parcours. Une variante graphique ambitieuse est alors une vraie piste.
 
 Les protos se composent de deux façons, qu'Hydra déduit de ta demande. **Reproduire** :
 tu retouches un écran existant ; les pistes gardent sa structure, seul ce qui change
@@ -201,7 +205,7 @@ l'enchaîner tout seul.
 | `hydra-cortex` | Orchestre le sujet : cadrage, déroulé, pauses, clôture. En dehors de la fiche, il n'écrit aucun livrable. |
 | `hydra-audit` | Évalue ton existant, une page en ligne ou une maquette, et le croise avec tes documents. Il en tire des constats et des hypothèses. |
 | `hydra-research` | Cherche ce qui se fait et ce qui est prouvé ailleurs : écrans de vrais produits, produits visités, design systems publics, études. Chaque référence est sourcée et datée. |
-| `hydra-ideation` | Ouvre des pistes, les critique, puis choisit sur des critères explicites. |
+| `hydra-ideation` | Ouvre au moins cinq pistes, les critique, puis choisit sur des critères explicites. |
 | `hydra-maquette` | Compose les pistes en protos HTML, avec les composants de tes librairies. |
 | `hydra-writer` | Vérifie les textes des protos par rapport à ta charte de ton, ou au ton de ton produit. |
 | `hydra-recette` | Compare la maquette au build, chiffres à l'appui, pour le développeur. |
@@ -243,8 +247,9 @@ bloquer.
 | `proto-frame.js` | Assemble la galerie des protos d'un sujet, vérifie que chaque piste a son proto et que ses boutons réagissent. | Pas de galerie, et une piste sans proto passe inaperçue. |
 | `proto-shot.js` | Capture chaque proto dans les rendus que demande la fiche du sujet, pour que la tête voie ce qu'elle a composé. | La tête ne voit pas son rendu : un texte qui déborde ou deux blocs qui se chevauchent passent. |
 | `proto-planche.js` | Pose la capture d'un proto à côté de ses références du benchmark, à la même largeur, pour juger son niveau à l'œil. | Le proto se juge de mémoire, sans la référence sous les yeux. |
+| `proto-gestes.js` | Joue chaque geste d'un proto jusqu'au bout, avec une vraie souris et un vrai clavier, et vérifie que le résultat est sous les yeux. | Un bouton qui ouvre une impasse, ou un ajout qui arrive hors de l'écran, passe inaperçu. |
 | `rendus.js` | Lit dans la fiche du sujet les rendus demandés (mobile, desktop ou les deux). | Tous les protos sortent en mobile et en desktop. |
-| `hydra-qa-gate.js` | Contrôle de fin de tour. Il bloque tant que des captures neuves n'ont pas été regardées, ou que les compteurs d'une recette ne tombent pas juste. | Un proto corrigé peut partir sans avoir été revu. |
+| `hydra-qa-gate.js` | Contrôle de fin de tour. Il bloque tant que des captures neuves n'ont pas été regardées, que des gestes n'ont pas été joués ou n'aboutissent pas, ou que les compteurs d'une recette ne tombent pas juste. | Un proto corrigé peut partir sans avoir été revu. |
 | `hydra-mesure.js` | Relève les vraies valeurs du build (tailles, couleurs, positions) pour la recette. | La recette ne peut pas chiffrer ses écarts. |
 | `hydra-bilan.js` | Signale pendant la session un document déposé jamais lu, une recherche faite hors de research, la lecture d'un autre sujet, ou un fichier d'instructions étranger. | Ces oublis passent sans que personne ne les voie. |
 | `hydra-dossier.js` | En plugin : crée le dossier de mission, met ses règles à jour à chaque ouverture de session, et fait taire les outils hors d'un dossier de mission. | Pas de dossier de mission, et après une mise à jour, d'anciennes règles sans que rien ne le dise. |

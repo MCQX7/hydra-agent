@@ -139,7 +139,7 @@ function writeStamp(f, obj, keys){
 // Le signal de hydra-bilan va à l'agent seul (UserPromptSubmit) ; l'agent peut le
 // recevoir sans le relayer. Le garde reprend la MÊME détection (exportée
 // par hydra-bilan, jamais recopiée) et la dit lui-même, par systemMessage — la trace est
-// ce message dans le transcript. Sans bloquer : le garde ne bloque que sur deux faits.
+// ce message dans le transcript. Sans bloquer : une panne n'est pas un fait bloquant.
 // Une fois par état : le tampon de session garde les sujets déjà dits ; un sujet de plus
 // les redit tous, le même ensemble (ou un sous-ensemble) ne redit rien. Le tampon ne
 // s'écrit qu'au moment où le message part (retenir).
@@ -575,7 +575,7 @@ function comparer(prop, attendu, el){
 // Le journal garde chaque dérive calculée — ce qui l'identifie (nœud, élément, propriété)
 // et ce qui a été calculé (attendu, constaté). Il n'est écrit que par ce calcul, au rendu
 // (opts.ecrire), à côté du relevé de maquette. Une dérive du journal qui n'est plus une
-// dérive calculée SE DIT, sans bloquer (le garde ne bloque que sur deux faits). Le cas
+// dérive calculée SE DIT, sans bloquer (ce n'est pas un des faits bloquants). Le cas
 // légitime — une valeur de maquette mal transcrite, corrigée — se dit aussi : c'est au
 // designer d'en juger, pas au calcul.
 // Dit une fois : au rendu, le journal retient ce qu'il a dit (`dit`) et ne le redit pas tant
@@ -699,6 +699,31 @@ function marquerWriter(cle, sid){
   return false;
 }
 
+// Les GESTES des protos écrits dans cette session (proto-gestes.js) : joués depuis leur dernière
+// écriture, et jusqu'au bout ? Le constat se compare au contenu du proto, pas à sa date : un
+// générateur qui réécrit tout à l'identique ne fait rien rejouer. Le garde ne joue rien
+// lui-même (trop long ici) : il dit la commande. Non joué par panne ⇒ dit au designer, sans bloquer (invariant 1).
+// Un proto d'avant la session n'est pas réclamé : il ne lui appartient pas.
+function debutSession(tp){
+  try { for(const l of fs.readFileSync(tp, 'utf8').split('\n')){ let o; try { o = JSON.parse(l); } catch(e){ continue; }
+    const t = o && Date.parse(o.timestamp); if(t) return t; } } catch(e){}
+  return null;
+}
+function gestesFaits(sub, depuis){
+  const { constat, empreinte, protosDe } = require(path.join(__dirname, 'proto-gestes.js'));
+  const aJouer = [], faits = [], nonJoues = [];
+  for(const p of protosDe(sub)){
+    const f = path.join(sub, 'explorations', '.src', p + '.html');
+    if(T(f) < depuis) continue;
+    const c = constat(sub, p);
+    if(!c) aJouer.push({ p, etat: p + '@' + empreinte(fs.readFileSync(f, 'utf8')) });
+    else if(c.nonJoue) nonJoues.push(p + ' (' + c.nonJoue + ')');
+    else for(const [k, quoi] of [['echecs', ''], ['portes', 'porte sans geste : '], ['suites', 'suite : ']])
+      (c[k] || []).forEach(x => faits.push(p + ' — ' + quoi + x));
+  }
+  return { aJouer, faits, nonJoues };
+}
+
 // Plugin : hors d'un dossier de mission, le garde ne lit rien et ne bloque rien.
 if(require.main === module && require(path.join(__dirname, 'hydra-dossier.js')).actifHook()){
 process.stdin.setEncoding('utf8');
@@ -706,7 +731,8 @@ process.stdin.on('data', d => raw += d);
 process.stdin.on('end', () => {
   let payload = {}; try { payload = JSON.parse(raw) || {}; } catch(e){}
   const sid = String(payload.session_id || '-');
-  const fresh = [], toLook = [], recette = [], assetsVus = new Set();
+  const fresh = [], toLook = [], recette = [], gestes = [], assetsVus = new Set();
+  const depuis = debutSession(payload.transcript_path);
 
   // Le SUJET COURANT seulement — le même fait que les balayages Bash (hydra-bilan,
   // sujetsCourants : les sujets où la session a écrit). Deux runs parallèles sur deux
@@ -770,6 +796,25 @@ process.stdin.on('end', () => {
       }
     }
 
+    // 1 ter. les gestes, joués jusqu'au bout — même clé que la recette : l'état constaté.
+    let g = null; try { g = depuis && gestesFaits(sub, depuis); } catch(e){ panne('gestes non contrôlés — proto-gestes.js en échec (' + raison(e) + ')'); }
+    if(g && g.nonJoues.length) panne('gestes non joués, à essayer à la main : ' + g.nonJoues.join(', '));
+    // Tour déjà bloqué une fois : on ne bloquera pas, donc on ne retient rien — sinon l'échec serait oublié.
+    if(g && !payload.stop_hook_active && (g.aJouer.length || g.faits.length)){
+      const st = readStamp(gateFile(sub)), k = 'gestes:' + sid, vus = Array.isArray(st[k]) ? st[k] : [];
+      const cles = [...g.aJouer.map(x => 'j:' + x.etat), ...g.faits.map(f => 'f:' + f)];
+      const neufs = cles.filter(c => !vus.includes(c));
+      if(neufs.length){
+        st[k] = [...new Set([...vus, ...cles])];
+        if(writeStamp(gateFile(sub), st, cles)){
+          const outil = path.join(__dirname, 'proto-gestes.js'), rel = path.relative(ROOT, outil);
+          if(g.aJouer.length) gestes.push('non joués depuis leur dernière écriture : ' + g.aJouer.map(x => x.p).join(', ')
+            + ' — node ' + (rel.startsWith('..') ? JSON.stringify(outil) : rel) + ' ' + path.basename(sub));
+          gestes.push(...g.faits);
+        } else panne('tampon non persisté (' + path.relative(ROOT, gateFile(sub)) + ') — blocage des gestes abandonné');
+      }
+    }
+
     // 2. remise à niveau des captures
     const stale = staleProtos(sub);
     if(!stale.length) continue;
@@ -809,12 +854,12 @@ process.stdin.on('end', () => {
 
   // Les lectures d'autres sujets ne bloquent jamais : elles partent au designer par
   // systemMessage, seules, ou À CÔTÉ d'un blocage — jamais dans sa raison, qui reste celle
-  // des deux faits bloquants et que l'agent lit seule.
+  // des faits bloquants et que l'agent lit seule.
   if(lus){ log(lus.msg); lus.retenir(); }
   const aDire = lus ? { systemMessage: lus.msg } : {};
   let wr = null; try { wr = controleWriter(payload.transcript_path); } catch(e){ wr = null; }
   const writerBloque = !!wr && !payload.stop_hook_active && Date.now() - t0 <= BUDGET_MS && marquerWriter(wr.key, sid);
-  if((!toLook.length && !recette.length && !writerBloque) || payload.stop_hook_active
+  if((!toLook.length && !recette.length && !gestes.length && !writerBloque) || payload.stop_hook_active
      || Date.now() - t0 > BUDGET_MS){
     direEtSortir(aDire, sid);
   }
@@ -832,6 +877,10 @@ process.stdin.on('end', () => {
     + (assetsVus.size ? '\nAssets affichés : ' + [...assetsVus].join(' · ') + ' — pour chacun, '
       + 'une ligne de plus au regard fermé : la capture montre-t-elle l\'élément de l\'écran '
       + 'observé, et pas un voisin exporté sous son nom ?' : ''));
+  if(gestes.length) motifs.push(
+    'Gestes des protos (hydra-maquette § Rendu & QA, « Un geste va au bout ») :\n· ' + gestes.join('\n· ')
+    + '\nUn échec se corrige dans le proto, jamais en raccourcissant le geste déclaré. Une porte que la piste a '
+    + 'composée reçoit son geste ; reproduite de l\'existant, elle peut rester.');
   if(writerBloque) motifs.push(WRITER_MOTIF);
   direEtSortir({ decision: 'block', reason: motifs.join('\n\n'), ...aDire }, sid);
 });
